@@ -42,23 +42,26 @@ const defaultRequests = [
 
 let requests = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultRequests;
 
-// Перемикання вкладок (Головна / Подати заявку / Панель обліку)
+// Перемикання вкладок з перезапуском анімації переходу
 window.switchTab = function(tabName) {
-    // Ховаємо всі вкладки
     document.querySelectorAll('.tab-content').forEach(tab => {
         tab.classList.add('hidden');
     });
-    // Знімаємо активний клас із кнопок меню
     document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('active');
     });
 
-    // Показуємо потрібну вкладку
-    document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+    const targetTab = document.getElementById(`tab-${tabName}`);
+    targetTab.classList.remove('hidden');
+    
+    // Перезапуск CSS-анімації переходу сторінки
+    targetTab.style.animation = 'none';
+    targetTab.offsetHeight; /* trigger reflow */
+    targetTab.style.animation = null;
+
     const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
     if (activeBtn) activeBtn.classList.add('active');
 
-    // Ховаємо повідомлення про успіх при переході
     if (tabName !== 'create') {
         document.getElementById('successAlert').classList.add('hidden');
     }
@@ -77,19 +80,19 @@ function updateStatsAndChart() {
     const progressCount = requests.filter(r => r.status === 'В роботі').length;
     const doneCount = requests.filter(r => r.status === 'Виконано').length;
 
-    // Статистика в адмін-панелі
+    // Статистика в панелі обліку
     document.getElementById('totalCount').textContent = total;
     document.getElementById('newCount').textContent = newCount;
     document.getElementById('progressCount').textContent = progressCount;
     document.getElementById('doneCount').textContent = doneCount;
 
-    // Статистика на титульній (головній) сторінці
-    document.getElementById('homeTotalCount').textContent = total;
-    document.getElementById('homeNewCount').textContent = newCount;
-    document.getElementById('homeProgressCount').textContent = progressCount;
-    document.getElementById('homeDoneCount').textContent = doneCount;
+    // Лічильник виконаних робіт на титульній сторінці підприємства
+    const homeDoneEl = document.getElementById('homeDoneCount');
+    if (homeDoneEl) {
+        homeDoneEl.textContent = doneCount;
+    }
 
-    // Оновлення візуального графіка
+    // Візуальний графік
     const chartData = [
         { label: 'Виконано', count: doneCount, color: '#10b981' },
         { label: 'В роботі', count: progressCount, color: '#f59e0b' },
@@ -111,7 +114,7 @@ function updateStatsAndChart() {
     }).join('');
 }
 
-// Обробка форми подачі нової заявки (зі сторінки "Подати заявку")
+// Форма подачі нової заявки
 const publicRequestForm = document.getElementById('publicRequestForm');
 publicRequestForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -140,12 +143,11 @@ publicRequestForm.addEventListener('submit', (e) => {
     renderAll();
     publicRequestForm.reset();
 
-    // Показуємо сповіщення про успішне відправлення
     const alertBox = document.getElementById('successAlert');
     alertBox.classList.remove('hidden');
 });
 
-// Таблиця заявок (Панель обліку)
+// Таблиця заявок
 const tableBody = document.getElementById('requestsTableBody');
 const searchInput = document.getElementById('searchInput');
 const statusFilter = document.getElementById('statusFilter');
