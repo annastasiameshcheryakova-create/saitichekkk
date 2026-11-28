@@ -3,16 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ТОВ «ГРАНІТ-03» — Система обліку заявок на ТО</title>
+    <title>ТОВ «ГРАНІТ-03» — Промисловий сервіс та технічне обслуговування</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Шапка з навігацією -->
     <header class="header">
         <div class="container header-content">
-            <div class="logo-block" onclick="switchTab('home')" style="cursor: pointer;">
-                <h1>ТОВ «ГРАНІТ-03»</h1>
-                <p>Автоматизація технічного обслуговування</p>
+            <div class="logo-block" onclick="switchTab('home')">
+                <div class="logo-icon">⚙️</div>
+                <div>
+                    <h1>ТОВ «ГРАНІТ-03»</h1>
+                    <p>Промисловий сервіс та інжиніринг</p>
+                </div>
             </div>
             <nav class="nav-menu">
                 <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Головна</button>
@@ -24,79 +27,153 @@
 
     <main class="container">
         <!-- ========================================== -->
-        <!-- 1. ТИТУЛЬНА СТОРІНКА (ГОЛОВНА)             -->
+        <!-- 1. ТИТУЛЬНА СТОРІНКА ПІДПРИЄМСТВА          -->
         <!-- ========================================== -->
         <div id="tab-home" class="tab-content active">
-            <section class="hero-section">
-                <div class="hero-text">
-                    <span class="hero-badge">Внутрішній корпоративний портал</span>
-                    <h2>Єдина система обліку заявок на технічне обслуговування</h2>
-                    <p>Вебзастосунок розроблений для оперативної фіксації несправностей обладнання, контролю виконання ремонтних робіт та аналітики сервісної служби підприємства <strong>ТОВ «ГРАНІТ-03»</strong>.</p>
-                    <div class="hero-buttons">
-                        <button class="btn btn-primary" onclick="switchTab('create')">+ Подати заявку на ремонт</button>
-                        <button class="btn btn-secondary" onclick="switchTab('dashboard')">Перейти до журналу заявок</button>
+            <!-- Головний банер підприємства -->
+            <section class="company-hero">
+                <div class="hero-glow"></div>
+                <div class="company-hero-grid">
+                    <div class="company-hero-info">
+                        <div class="live-status">
+                            <span class="pulse-dot"></span> Сервісна служба працює 24/7
+                        </div>
+                        <h2>Професійний ремонт та технічне обслуговування промислового обладнання</h2>
+                        <p><strong>ТОВ «ГРАНІТ-03»</strong> забезпечує безперебійну роботу гірничодобувних, дробильно-сортувальних та виробничих комплексів. Виконуємо повний цикл сервісу: від планової діагностики до капітального відновлення вузлів.</p>
+                        
+                        <div class="hero-cta-group">
+                            <button class="btn btn-glow" onclick="switchTab('create')">
+                                <span>Замовити виїзд фахівців</span>
+                                <span class="btn-arrow">→</span>
+                            </button>
+                            <button class="btn btn-glass" onclick="switchTab('dashboard')">
+                                Кабінет обліку заявок
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="hero-stats-box">
-                    <h3>Поточні показники цеху</h3>
-                    <div class="mini-stat-row">
-                        <span>Усього зареєстровано заявок:</span>
-                        <strong id="homeTotalCount">0</strong>
-                    </div>
-                    <div class="mini-stat-row">
-                        <span>Очікують виконання (Нові):</span>
-                        <strong id="homeNewCount" style="color: var(--new);">0</strong>
-                    </div>
-                    <div class="mini-stat-row">
-                        <span>Зараз у роботі майстрів:</span>
-                        <strong id="homeProgressCount" style="color: var(--progress);">0</strong>
-                    </div>
-                    <div class="mini-stat-row">
-                        <span>Успішно виконано ТО:</span>
-                        <strong id="homeDoneCount" style="color: var(--done);">0</strong>
+
+                    <div class="company-metrics">
+                        <div class="metric-card">
+                            <span class="metric-num">15+</span>
+                            <span class="metric-label">років досвіду в промисловому сервісі</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-num">2 год</span>
+                            <span class="metric-label">середній час реагування на аварійний виклик</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-num">100%</span>
+                            <span class="metric-label">гарантія на виконані ремонтні роботи</span>
+                        </div>
+                        <div class="metric-card accent-metric">
+                            <span class="metric-num" id="homeDoneCount">0</span>
+                            <span class="metric-label">успішно закритих заявок у системі</span>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <section class="features-section">
-                <h3 class="section-heading">Можливості вебзастосунку</h3>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <div class="feature-icon">📝</div>
-                        <h4>Швидке створення заявок</h4>
-                        <p>Зручна форма для фіксації поломок дробарок, конвеєрів, екскаваторів та іншої техніки із зазначенням пріоритету.</p>
+            <!-- Напрямки послуг підприємства -->
+            <section class="services-section">
+                <div class="section-header-center">
+                    <span class="section-tag">Наші компетенції</span>
+                    <h3>Послуги підприємства ТОВ «ГРАНІТ-03»</h3>
+                    <p>Комплексне сервісне обслуговування техніки будь-якої складності з використанням сертифікованих комплектуючих</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-num">01</span>
+                            <div class="service-icon">🛠️</div>
+                        </div>
+                        <h4>Сервіс дробильно-сортувального обладнання</h4>
+                        <p>Заміна футерувальних плит, ремонт ексцентрикових валів, балансування роторів щокових та конусних дробарок.</p>
+                        <ul class="service-list">
+                            <li>Дробарки серій СМД, КСД, КМД</li>
+                            <li>Грохоти інерційні та вібраційні</li>
+                        </ul>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">⚙️</div>
-                        <h4>Контроль статусів робіт</h4>
-                        <p>Прозоре відстеження кожного етапу: від надходження нової заявки до взяття в роботу та повного виконання.</p>
+
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-num">02</span>
+                            <div class="service-icon">⛓️</div>
+                        </div>
+                        <h4>Обслуговування конвеєрних ліній</h4>
+                        <p>Центрування та регулювання натягу стрічок, заміна роликоопор, приводних барабанів та редукторів.</p>
+                        <ul class="service-list">
+                            <li>Вулканізація та стикування стрічок</li>
+                            <li>Модернізація приводних станцій</li>
+                        </ul>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🔍</div>
-                        <h4>Пошук та фільтрація</h4>
-                        <p>Миттєвий пошук за назвою обладнання, описом проблеми, відповідальним майстром, статусом або рівнем важливості.</p>
+
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-num">03</span>
+                            <div class="service-icon">🚜</div>
+                        </div>
+                        <h4>Ремонт кар'єрної та спецтехніки</h4>
+                        <p>Виїзна діагностика гідравлічних систем, ходової частини та силових агрегатів важкої техніки безпосередньо на об'єкті.</p>
+                        <ul class="service-list">
+                            <li>Кар'єрні екскаватори ЕКГ</li>
+                            <li>Бульдозери та фронтальні навантажувачі</li>
+                        </ul>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">📊</div>
-                        <h4>Візуальна аналітика</h4>
-                        <p>Автоматичний підрахунок статистики та побудова діаграми ефективності виконання заявок у реальному часі.</p>
+
+                    <div class="service-card">
+                        <div class="service-top">
+                            <span class="service-num">04</span>
+                            <div class="service-icon">⚡</div>
+                        </div>
+                        <h4>Енергомеханічні та насосні системи</h4>
+                        <p>Профілактика високовольтних електродвигунів, ремонт насосних станцій водовідливу та систем автоматики.</p>
+                        <ul class="service-list">
+                            <li>Вібродіагностика підшипникових вузлів</li>
+                            <li>Налаштування шаф керування</li>
+                        </ul>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">✏️</div>
-                        <h4>Редагування та управління</h4>
-                        <p>Можливість оновлювати деталі заявки, призначати іншого виконавця або видаляти неактуальні записи.</p>
+                </div>
+            </section>
+
+            <!-- Етапи співпраці та нижній заклик до дії -->
+            <section class="workflow-banner">
+                <div class="workflow-content">
+                    <h3>Як оформити заявку на обслуговування?</h3>
+                    <div class="steps-row">
+                        <div class="step-item">
+                            <span class="step-circle">1</span>
+                            <div>
+                                <strong>Онлайн-заявка</strong>
+                                <p>Вкажіть обладнання та опис проблеми у формі на сайті</p>
+                            </div>
+                        </div>
+                        <div class="step-divider"></div>
+                        <div class="step-item">
+                            <span class="step-circle">2</span>
+                            <div>
+                                <strong>Призначення бригади</strong>
+                                <p>Диспетчер визначає пріоритет та направляє інженерів</p>
+                            </div>
+                        </div>
+                        <div class="step-divider"></div>
+                        <div class="step-item">
+                            <span class="step-circle">3</span>
+                            <div>
+                                <strong>Контроль у системі</strong>
+                                <p>Відстежуйте статус виконання робіт у панелі обліку</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">💾</div>
-                        <h4>Локальне збереження даних</h4>
-                        <p>Усі внесені заявки зберігаються у пам'яті браузера (LocalStorage) і не зникають після оновлення сторінки.</p>
+                    <div class="workflow-action">
+                        <button class="btn btn-glow" onclick="switchTab('create')">Перейти до заповнення заявки →</button>
                     </div>
                 </div>
             </section>
         </div>
 
         <!-- ========================================== -->
-        <!-- 2. СТОРІНКА ПОДАЧІ ЗАЯВКИ                  -->
+        <!-- 2. СТОРІНКА ПОДАЧІ ЗАЯВКИ (БЕЗ ЗМІН)       -->
         <!-- ========================================== -->
         <div id="tab-create" class="tab-content hidden">
             <section class="card form-page-card">
@@ -154,10 +231,9 @@
         </div>
 
         <!-- ========================================== -->
-        <!-- 3. ПАНЕЛЬ ОБЛІКУ (АДМІН-ПАНЕЛЬ)            -->
+        <!-- 3. ПАНЕЛЬ ОБЛІКУ (БЕЗ ЗМІН)                -->
         <!-- ========================================== -->
         <div id="tab-dashboard" class="tab-content hidden">
-            <!-- Блок статистики -->
             <section class="stats-grid">
                 <div class="stat-card">
                     <span class="stat-title">Усього заявок</span>
@@ -177,13 +253,11 @@
                 </div>
             </section>
 
-            <!-- Блок аналітики (графік) -->
             <section class="card analytics-section">
                 <h2>Аналітика виконання заявок</h2>
                 <div class="chart-container" id="chartContainer"></div>
             </section>
 
-            <!-- Пошук та фільтрація -->
             <section class="card controls-section">
                 <input type="text" id="searchInput" placeholder="Пошук за об'єктом, описом або майстром...">
                 <select id="statusFilter">
@@ -201,7 +275,6 @@
                 <button class="btn btn-primary" onclick="switchTab('create')">+ Нова заявка</button>
             </section>
 
-            <!-- Таблиця заявок -->
             <section class="card table-section">
                 <div class="table-responsive">
                     <table>
@@ -226,7 +299,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>© 2026 ТОВ «ГРАНІТ-03» — Інформаційна система обліку заявок на технічне обслуговування</p>
+            <p>© 2026 ТОВ «ГРАНІТ-03» — Промисловий сервіс, ремонт та технічне обслуговування обладнання</p>
         </div>
     </footer>
 
