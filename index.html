@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТОВ «ГРАНІТ-03» — Облік заявок на ТО</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <div>
+                <h1>ТОВ «ГРАНІТ-03»</h1>
+                <p>Система обліку заявок на технічне обслуговування</p>
+            </div>
+            <button id="openModalBtn" class="btn btn-primary">+ Нова заявка</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Блок статистики -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-title">Усього заявок</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-card new">
+                <span class="stat-title">Нові</span>
+                <span class="stat-value" id="newCount">0</span>
+            </div>
+            <div class="stat-card progress">
+                <span class="stat-title">В роботі</span>
+                <span class="stat-value" id="progressCount">0</span>
+            </div>
+            <div class="stat-card done">
+                <span class="stat-title">Виконано</span>
+                <span class="stat-value" id="doneCount">0</span>
+            </div>
+        </section>
+
+        <!-- Блок аналітики (графік) -->
+        <section class="card analytics-section">
+            <h2>Аналітика виконання заявок</h2>
+            <div class="chart-container" id="chartContainer">
+                <!-- Стовпчики генеруються через JS -->
+            </div>
+        </section>
+
+        <!-- Пошук та фільтрація -->
+        <section class="card controls-section">
+            <input type="text" id="searchInput" placeholder="Пошук за об'єктом, описом або майстром...">
+            <select id="statusFilter">
+                <option value="all">Усі статуси</option>
+                <option value="Нова">Нова</option>
+                <option value="В роботі">В роботі</option>
+                <option value="Виконано">Виконано</option>
+            </select>
+            <select id="priorityFilter">
+                <option value="all">Усі пріоритети</option>
+                <option value="Високий">Високий</option>
+                <option value="Середній">Середній</option>
+                <option value="Низький">Низький</option>
+            </select>
+        </section>
+
+        <!-- Таблиця заявок -->
+        <section class="card table-section">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Об'єкт / Обладнання</th>
+                            <th>Опис проблеми</th>
+                            <th>Відповідальний</th>
+                            <th>Пріоритет</th>
+                            <th>Статус</th>
+                            <th>Дата</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestsTableBody">
+                        <!-- Рядки генеруються через JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальне вікно для створення/редагування -->
+    <div id="requestModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Нова заявка на ТО</h3>
+                <button id="closeModalBtn" class="close-btn">×</button>
+            </div>
+            <form id="requestForm">
+                <input type="hidden" id="requestId">
+                
+                <label>Об'єкт / Обладнання *</label>
+                <input type="text" id="equipmentInput" required placeholder="Наприклад: Дробарка ЩДС-4х9">
+
+                <label>Опис несправності *</label>
+                <textarea id="descriptionInput" rows="3" required placeholder="Опишіть проблему..."></textarea>
+
+                <label>Відповідальний майстер *</label>
+                <input type="text" id="assigneeInput" required placeholder="Прізвище та ініціали">
+
+                <div class="form-row">
+                    <div>
+                        <label>Пріоритет</label>
+                        <select id="priorityInput">
+                            <option value="Низький">Низький</option>
+                            <option value="Середній" selected>Середній</option>
+                            <option value="Високий">Високий</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Статус</label>
+                        <select id="statusInput">
+                            <option value="Нова">Нова</option>
+                            <option value="В роботі">В роботі</option>
+                            <option value="Виконано">Виконано</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Скасувати</button>
+                    <button type="submit" class="btn btn-primary">Зберегти</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
