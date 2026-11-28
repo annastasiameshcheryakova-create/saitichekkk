@@ -3,115 +3,258 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ТОВ «ГРАНІТ-03» — Облік заявок на ТО</title>
+    <title>ТОВ «ГРАНІТ-03» — Система обліку заявок на ТО</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Шапка з навігацією -->
     <header class="header">
         <div class="container header-content">
-            <div>
+            <div class="logo-block" onclick="switchTab('home')" style="cursor: pointer;">
                 <h1>ТОВ «ГРАНІТ-03»</h1>
-                <p>Система обліку заявок на технічне обслуговування</p>
+                <p>Автоматизація технічного обслуговування</p>
             </div>
-            <button id="openModalBtn" class="btn btn-primary">+ Нова заявка</button>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Головна</button>
+                <button class="nav-btn" data-tab="create" onclick="switchTab('create')">Подати заявку</button>
+                <button class="nav-btn" data-tab="dashboard" onclick="switchTab('dashboard')">Панель обліку</button>
+            </nav>
         </div>
     </header>
 
     <main class="container">
-        <!-- Блок статистики -->
-        <section class="stats-grid">
-            <div class="stat-card">
-                <span class="stat-title">Усього заявок</span>
-                <span class="stat-value" id="totalCount">0</span>
-            </div>
-            <div class="stat-card new">
-                <span class="stat-title">Нові</span>
-                <span class="stat-value" id="newCount">0</span>
-            </div>
-            <div class="stat-card progress">
-                <span class="stat-title">В роботі</span>
-                <span class="stat-value" id="progressCount">0</span>
-            </div>
-            <div class="stat-card done">
-                <span class="stat-title">Виконано</span>
-                <span class="stat-value" id="doneCount">0</span>
-            </div>
-        </section>
+        <!-- ========================================== -->
+        <!-- 1. ТИТУЛЬНА СТОРІНКА (ГОЛОВНА)             -->
+        <!-- ========================================== -->
+        <div id="tab-home" class="tab-content active">
+            <section class="hero-section">
+                <div class="hero-text">
+                    <span class="hero-badge">Внутрішній корпоративний портал</span>
+                    <h2>Єдина система обліку заявок на технічне обслуговування</h2>
+                    <p>Вебзастосунок розроблений для оперативної фіксації несправностей обладнання, контролю виконання ремонтних робіт та аналітики сервісної служби підприємства <strong>ТОВ «ГРАНІТ-03»</strong>.</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="switchTab('create')">+ Подати заявку на ремонт</button>
+                        <button class="btn btn-secondary" onclick="switchTab('dashboard')">Перейти до журналу заявок</button>
+                    </div>
+                </div>
+                <div class="hero-stats-box">
+                    <h3>Поточні показники цеху</h3>
+                    <div class="mini-stat-row">
+                        <span>Усього зареєстровано заявок:</span>
+                        <strong id="homeTotalCount">0</strong>
+                    </div>
+                    <div class="mini-stat-row">
+                        <span>Очікують виконання (Нові):</span>
+                        <strong id="homeNewCount" style="color: var(--new);">0</strong>
+                    </div>
+                    <div class="mini-stat-row">
+                        <span>Зараз у роботі майстрів:</span>
+                        <strong id="homeProgressCount" style="color: var(--progress);">0</strong>
+                    </div>
+                    <div class="mini-stat-row">
+                        <span>Успішно виконано ТО:</span>
+                        <strong id="homeDoneCount" style="color: var(--done);">0</strong>
+                    </div>
+                </div>
+            </section>
 
-        <!-- Блок аналітики (графік) -->
-        <section class="card analytics-section">
-            <h2>Аналітика виконання заявок</h2>
-            <div class="chart-container" id="chartContainer">
-                <!-- Стовпчики генеруються через JS -->
-            </div>
-        </section>
+            <section class="features-section">
+                <h3 class="section-heading">Можливості вебзастосунку</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h4>Швидке створення заявок</h4>
+                        <p>Зручна форма для фіксації поломок дробарок, конвеєрів, екскаваторів та іншої техніки із зазначенням пріоритету.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚙️</div>
+                        <h4>Контроль статусів робіт</h4>
+                        <p>Прозоре відстеження кожного етапу: від надходження нової заявки до взяття в роботу та повного виконання.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔍</div>
+                        <h4>Пошук та фільтрація</h4>
+                        <p>Миттєвий пошук за назвою обладнання, описом проблеми, відповідальним майстром, статусом або рівнем важливості.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Візуальна аналітика</h4>
+                        <p>Автоматичний підрахунок статистики та побудова діаграми ефективності виконання заявок у реальному часі.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">✏️</div>
+                        <h4>Редагування та управління</h4>
+                        <p>Можливість оновлювати деталі заявки, призначати іншого виконавця або видаляти неактуальні записи.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💾</div>
+                        <h4>Локальне збереження даних</h4>
+                        <p>Усі внесені заявки зберігаються у пам'яті браузера (LocalStorage) і не зникають після оновлення сторінки.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
 
-        <!-- Пошук та фільтрація -->
-        <section class="card controls-section">
-            <input type="text" id="searchInput" placeholder="Пошук за об'єктом, описом або майстром...">
-            <select id="statusFilter">
-                <option value="all">Усі статуси</option>
-                <option value="Нова">Нова</option>
-                <option value="В роботі">В роботі</option>
-                <option value="Виконано">Виконано</option>
-            </select>
-            <select id="priorityFilter">
-                <option value="all">Усі пріоритети</option>
-                <option value="Високий">Високий</option>
-                <option value="Середній">Середній</option>
-                <option value="Низький">Низький</option>
-            </select>
-        </section>
+        <!-- ========================================== -->
+        <!-- 2. СТОРІНКА ПОДАЧІ ЗАЯВКИ                  -->
+        <!-- ========================================== -->
+        <div id="tab-create" class="tab-content hidden">
+            <section class="card form-page-card">
+                <h2>Оформлення нової заявки на ТО</h2>
+                <p class="subtitle">Заповніть дані про несправність або планове обслуговування обладнання. Заявка одразу з'явиться в журналі обліку.</p>
 
-        <!-- Таблиця заявок -->
-        <section class="card table-section">
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>№</th>
-                            <th>Об'єкт / Обладнання</th>
-                            <th>Опис проблеми</th>
-                            <th>Відповідальний</th>
-                            <th>Пріоритет</th>
-                            <th>Статус</th>
-                            <th>Дата</th>
-                            <th>Дії</th>
-                        </tr>
-                    </thead>
-                    <tbody id="requestsTableBody">
-                        <!-- Рядки генеруються через JS -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                <div id="successAlert" class="alert-success hidden">
+                    ✅ Заявку успішно зареєстровано! <a href="#" onclick="switchTab('dashboard'); return false;">Переглянути у панелі обліку →</a>
+                </div>
+
+                <form id="publicRequestForm">
+                    <div class="form-row">
+                        <div>
+                            <label>Ваше ПІБ (Заявник) *</label>
+                            <input type="text" id="pubApplicant" required placeholder="Наприклад: Петренко В.І.">
+                        </div>
+                        <div>
+                            <label>Дільниця / Підрозділ *</label>
+                            <select id="pubDepartment">
+                                <option value="Дробильно-сортувальний цех">Дробильно-сортувальний цех</option>
+                                <option value="Кар'єрне управління">Кар'єрне управління</option>
+                                <option value="Автотранспортний цех">Автотранспортний цех</option>
+                                <option value="Енергомеханічна служба">Енергомеханічна служба</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label>Об'єкт / Назва обладнання *</label>
+                    <input type="text" id="pubEquipment" required placeholder="Наприклад: Дробарка щокова СМД-110 або Конвеєр №2">
+
+                    <label>Детальний опис несправності або робіт *</label>
+                    <textarea id="pubDescription" rows="4" required placeholder="Опишіть ознаки поломки, сторонні шуми, необхідні запчастини..."></textarea>
+
+                    <div class="form-row">
+                        <div>
+                            <label>Рівень пріоритету</label>
+                            <select id="pubPriority">
+                                <option value="Низький">Низький (планове ТО)</option>
+                                <option value="Середній" selected>Середній (потребує уваги)</option>
+                                <option value="Високий">Високий (зупинка обладнання)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Призначити майстра (необов'язково)</label>
+                            <input type="text" id="pubAssignee" placeholder="Якщо не вказано — призначить диспетчер">
+                        </div>
+                    </div>
+
+                    <div class="form-actions-right">
+                        <button type="reset" class="btn btn-secondary">Очистити форму</button>
+                        <button type="submit" class="btn btn-primary">Відправити заявку</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 3. ПАНЕЛЬ ОБЛІКУ (АДМІН-ПАНЕЛЬ)            -->
+        <!-- ========================================== -->
+        <div id="tab-dashboard" class="tab-content hidden">
+            <!-- Блок статистики -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-title">Усього заявок</span>
+                    <span class="stat-value" id="totalCount">0</span>
+                </div>
+                <div class="stat-card new">
+                    <span class="stat-title">Нові</span>
+                    <span class="stat-value" id="newCount">0</span>
+                </div>
+                <div class="stat-card progress">
+                    <span class="stat-title">В роботі</span>
+                    <span class="stat-value" id="progressCount">0</span>
+                </div>
+                <div class="stat-card done">
+                    <span class="stat-title">Виконано</span>
+                    <span class="stat-value" id="doneCount">0</span>
+                </div>
+            </section>
+
+            <!-- Блок аналітики (графік) -->
+            <section class="card analytics-section">
+                <h2>Аналітика виконання заявок</h2>
+                <div class="chart-container" id="chartContainer"></div>
+            </section>
+
+            <!-- Пошук та фільтрація -->
+            <section class="card controls-section">
+                <input type="text" id="searchInput" placeholder="Пошук за об'єктом, описом або майстром...">
+                <select id="statusFilter">
+                    <option value="all">Усі статуси</option>
+                    <option value="Нова">Нова</option>
+                    <option value="В роботі">В роботі</option>
+                    <option value="Виконано">Виконано</option>
+                </select>
+                <select id="priorityFilter">
+                    <option value="all">Усі пріоритети</option>
+                    <option value="Високий">Високий</option>
+                    <option value="Середній">Середній</option>
+                    <option value="Низький">Низький</option>
+                </select>
+                <button class="btn btn-primary" onclick="switchTab('create')">+ Нова заявка</button>
+            </section>
+
+            <!-- Таблиця заявок -->
+            <section class="card table-section">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>№</th>
+                                <th>Об'єкт / Обладнання</th>
+                                <th>Опис проблеми</th>
+                                <th>Відповідальний</th>
+                                <th>Пріоритет</th>
+                                <th>Статус</th>
+                                <th>Дата</th>
+                                <th>Дії</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
     </main>
 
-    <!-- Модальне вікно для створення/редагування -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 ТОВ «ГРАНІТ-03» — Інформаційна система обліку заявок на технічне обслуговування</p>
+        </div>
+    </footer>
+
+    <!-- Модальне вікно для редагування -->
     <div id="requestModal" class="modal hidden">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 id="modalTitle">Нова заявка на ТО</h3>
+                <h3 id="modalTitle">Редагувати заявку</h3>
                 <button id="closeModalBtn" class="close-btn">×</button>
             </div>
             <form id="requestForm">
                 <input type="hidden" id="requestId">
                 
                 <label>Об'єкт / Обладнання *</label>
-                <input type="text" id="equipmentInput" required placeholder="Наприклад: Дробарка ЩДС-4х9">
+                <input type="text" id="equipmentInput" required>
 
                 <label>Опис несправності *</label>
-                <textarea id="descriptionInput" rows="3" required placeholder="Опишіть проблему..."></textarea>
+                <textarea id="descriptionInput" rows="3" required></textarea>
 
                 <label>Відповідальний майстер *</label>
-                <input type="text" id="assigneeInput" required placeholder="Прізвище та ініціали">
+                <input type="text" id="assigneeInput" required>
 
                 <div class="form-row">
                     <div>
                         <label>Пріоритет</label>
                         <select id="priorityInput">
                             <option value="Низький">Низький</option>
-                            <option value="Середній" selected>Середній</option>
+                            <option value="Середній">Середній</option>
                             <option value="Високий">Високий</option>
                         </select>
                     </div>
@@ -127,7 +270,7 @@
 
                 <div class="modal-footer">
                     <button type="button" id="cancelBtn" class="btn btn-secondary">Скасувати</button>
-                    <button type="submit" class="btn btn-primary">Зберегти</button>
+                    <button type="submit" class="btn btn-primary">Зберегти зміни</button>
                 </div>
             </form>
         </div>
