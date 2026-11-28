@@ -5,7 +5,7 @@ const defaultRequests = [
     {
         id: 101,
         equipment: 'Дробарка щокова СМД-110',
-        description: 'Планова заміна футерувальних плит та перевірка підшипників',
+        description: 'Планова заміна футерувальних плит та перевірка підшипників (Дробильно-сортувальний цех)',
         assignee: 'Коваленко О.В.',
         priority: 'Високий',
         status: 'В роботі',
@@ -14,7 +14,7 @@ const defaultRequests = [
     {
         id: 102,
         equipment: 'Конвеєр стрічковий №3',
-        description: 'Регулювання натягу стрічки та заміна двох роликоопор',
+        description: 'Регулювання натягу стрічки та заміна двох роликоопор (Дробильно-сортувальний цех)',
         assignee: 'Бондаренко І.М.',
         priority: 'Середній',
         status: 'Виконано',
@@ -23,7 +23,7 @@ const defaultRequests = [
     {
         id: 103,
         equipment: 'Екскаватор кар’єрний ЕКГ-5А',
-        description: 'Діагностика гідросистеми та долив мастила',
+        description: 'Діагностика гідросистеми та долив мастила (Кар’єрне управління)',
         assignee: 'Мельник С.П.',
         priority: 'Високий',
         status: 'Нова',
@@ -32,7 +32,7 @@ const defaultRequests = [
     {
         id: 104,
         equipment: 'Насосна станція водовідливу',
-        description: 'Профілактичний огляд електродвигуна №2',
+        description: 'Профілактичний огляд електродвигуна №2 (Енергомеханічна служба)',
         assignee: 'Коваленко О.В.',
         priority: 'Низький',
         status: 'Виконано',
@@ -42,15 +42,30 @@ const defaultRequests = [
 
 let requests = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultRequests;
 
-// Елементи DOM
-const tableBody = document.getElementById('requestsTableBody');
-const searchInput = document.getElementById('searchInput');
-const statusFilter = document.getElementById('statusFilter');
-const priorityFilter = document.getElementById('priorityFilter');
+// Перемикання вкладок (Головна / Подати заявку / Панель обліку)
+window.switchTab = function(tabName) {
+    // Ховаємо всі вкладки
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.add('hidden');
+    });
+    // Знімаємо активний клас із кнопок меню
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
 
-const modal = document.getElementById('requestModal');
-const requestForm = document.getElementById('requestForm');
-const modalTitle = document.getElementById('modalTitle');
+    // Показуємо потрібну вкладку
+    document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+    const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    // Ховаємо повідомлення про успіх при переході
+    if (tabName !== 'create') {
+        document.getElementById('successAlert').classList.add('hidden');
+    }
+
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+};
 
 function saveToStorage() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
@@ -62,12 +77,19 @@ function updateStatsAndChart() {
     const progressCount = requests.filter(r => r.status === 'В роботі').length;
     const doneCount = requests.filter(r => r.status === 'Виконано').length;
 
+    // Статистика в адмін-панелі
     document.getElementById('totalCount').textContent = total;
     document.getElementById('newCount').textContent = newCount;
     document.getElementById('progressCount').textContent = progressCount;
     document.getElementById('doneCount').textContent = doneCount;
 
-    // Оновлення простого візуального графіка
+    // Статистика на титульній (головній) сторінці
+    document.getElementById('homeTotalCount').textContent = total;
+    document.getElementById('homeNewCount').textContent = newCount;
+    document.getElementById('homeProgressCount').textContent = progressCount;
+    document.getElementById('homeDoneCount').textContent = doneCount;
+
+    // Оновлення візуального графіка
     const chartData = [
         { label: 'Виконано', count: doneCount, color: '#10b981' },
         { label: 'В роботі', count: progressCount, color: '#f59e0b' },
@@ -88,6 +110,46 @@ function updateStatsAndChart() {
         `;
     }).join('');
 }
+
+// Обробка форми подачі нової заявки (зі сторінки "Подати заявку")
+const publicRequestForm = document.getElementById('publicRequestForm');
+publicRequestForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const applicant = document.getElementById('pubApplicant').value.trim();
+    const department = document.getElementById('pubDepartment').value;
+    const equipment = document.getElementById('pubEquipment').value.trim();
+    const description = document.getElementById('pubDescription').value.trim();
+    const priority = document.getElementById('pubPriority').value;
+    const assigneeRaw = document.getElementById('pubAssignee').value.trim();
+
+    const newId = requests.length > 0 ? Math.max(...requests.map(r => r.id)) + 1 : 101;
+    const today = new Date().toISOString().split('T')[0];
+
+    requests.unshift({
+        id: newId,
+        equipment: equipment,
+        description: `${description} [${department}, заявник: ${applicant}]`,
+        assignee: assigneeRaw || 'Не призначено',
+        priority: priority,
+        status: 'Нова',
+        date: today
+    });
+
+    saveToStorage();
+    renderAll();
+    publicRequestForm.reset();
+
+    // Показуємо сповіщення про успішне відправлення
+    const alertBox = document.getElementById('successAlert');
+    alertBox.classList.remove('hidden');
+});
+
+// Таблиця заявок (Панель обліку)
+const tableBody = document.getElementById('requestsTableBody');
+const searchInput = document.getElementById('searchInput');
+const statusFilter = document.getElementById('statusFilter');
+const priorityFilter = document.getElementById('priorityFilter');
 
 function renderTable() {
     const query = searchInput.value.toLowerCase();
@@ -127,56 +189,17 @@ function renderTable() {
     `).join('');
 }
 
-function openModal(isEdit = false) {
-    modal.classList.remove('hidden');
-    modalTitle.textContent = isEdit ? 'Редагувати заявку' : 'Нова заявка на ТО';
-}
+// Модальне вікно редагування
+const modal = document.getElementById('requestModal');
+const requestForm = document.getElementById('requestForm');
 
 function closeModal() {
     modal.classList.add('hidden');
     requestForm.reset();
-    document.getElementById('requestId').value = '';
 }
 
-document.getElementById('openModalBtn').addEventListener('click', () => openModal(false));
 document.getElementById('closeModalBtn').addEventListener('click', closeModal);
 document.getElementById('cancelBtn').addEventListener('click', closeModal);
-
-requestForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const idVal = document.getElementById('requestId').value;
-    const equipment = document.getElementById('equipmentInput').value.trim();
-    const description = document.getElementById('descriptionInput').value.trim();
-    const assignee = document.getElementById('assigneeInput').value.trim();
-    const priority = document.getElementById('priorityInput').value;
-    const status = document.getElementById('statusInput').value;
-
-    if (idVal) {
-        // Редагування
-        const index = requests.findIndex(r => r.id === Number(idVal));
-        if (index !== -1) {
-            requests[index] = { ...requests[index], equipment, description, assignee, priority, status };
-        }
-    } else {
-        // Створення нової
-        const newId = requests.length > 0 ? Math.max(...requests.map(r => r.id)) + 1 : 101;
-        const today = new Date().toISOString().split('T')[0];
-        requests.unshift({
-            id: newId,
-            equipment,
-            description,
-            assignee,
-            priority,
-            status,
-            date: today
-        });
-    }
-
-    saveToStorage();
-    renderAll();
-    closeModal();
-});
 
 window.editRequest = function(id) {
     const req = requests.find(r => r.id === id);
@@ -189,8 +212,28 @@ window.editRequest = function(id) {
     document.getElementById('priorityInput').value = req.priority;
     document.getElementById('statusInput').value = req.status;
 
-    openModal(true);
+    modal.classList.remove('hidden');
 };
+
+requestForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const idVal = Number(document.getElementById('requestId').value);
+    const index = requests.findIndex(r => r.id === idVal);
+
+    if (index !== -1) {
+        requests[index] = {
+            ...requests[index],
+            equipment: document.getElementById('equipmentInput').value.trim(),
+            description: document.getElementById('descriptionInput').value.trim(),
+            assignee: document.getElementById('assigneeInput').value.trim(),
+            priority: document.getElementById('priorityInput').value,
+            status: document.getElementById('statusInput').value
+        };
+        saveToStorage();
+        renderAll();
+    }
+    closeModal();
+});
 
 window.deleteRequest = function(id) {
     if (confirm(`Видалити заявку #${id}?`)) {
