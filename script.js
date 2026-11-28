@@ -42,22 +42,65 @@ const defaultRequests = [
 
 let requests = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultRequests;
 
-// Перемикання вкладок з перезапуском анімації переходу
+// =========================================
+// ЖИВИЙ ТАЙМЕР ДЕДЛАЙНУ НА ГОЛОВНІЙ СТОРІНЦІ
+// =========================================
+function startCountdown() {
+    // Встановлюємо дедлайн на 2 дні, 14 годин вперед від моменту відкриття (для демонстрації)
+    let totalSeconds = (2 * 86400) + (14 * 3600) + (45 * 60) + 30;
+
+    setInterval(() => {
+        if (totalSeconds <= 0) return;
+        totalSeconds--;
+
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const mins = Math.floor((totalSeconds % 3600) / 60);
+        const secs = totalSeconds % 60;
+
+        const elDays = document.getElementById('cd-days');
+        if (elDays) {
+            elDays.textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+    }, 1000);
+}
+
+// Швидкий перехід до замовлення конкретної послуги з головної сторінки
+window.orderService = function(serviceName) {
+    switchTab('create');
+    const equipInput = document.getElementById('pubEquipment');
+    if (equipInput) {
+        equipInput.value = serviceName;
+        equipInput.focus();
+    }
+};
+
+window.scrollToServices = function() {
+    const el = document.getElementById('servicesSection');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+};
+
+// =========================================
+// ПЕРЕМИКАННЯ Вкладок З АНІМАЦІЄЮ
+// =========================================
 window.switchTab = function(tabName) {
     document.querySelectorAll('.tab-content').forEach(tab => {
         tab.classList.add('hidden');
+        // Перезапуск анімації
+        tab.style.animation = 'none';
+        tab.offsetHeight; 
+        tab.style.animation = null;
     });
+
     document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('active');
     });
 
     const targetTab = document.getElementById(`tab-${tabName}`);
-    targetTab.classList.remove('hidden');
-    
-    // Перезапуск CSS-анімації переходу сторінки
-    targetTab.style.animation = 'none';
-    targetTab.offsetHeight; /* trigger reflow */
-    targetTab.style.animation = null;
+    if (targetTab) targetTab.classList.remove('hidden');
 
     const activeBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
     if (activeBtn) activeBtn.classList.add('active');
@@ -80,19 +123,14 @@ function updateStatsAndChart() {
     const progressCount = requests.filter(r => r.status === 'В роботі').length;
     const doneCount = requests.filter(r => r.status === 'Виконано').length;
 
-    // Статистика в панелі обліку
     document.getElementById('totalCount').textContent = total;
     document.getElementById('newCount').textContent = newCount;
     document.getElementById('progressCount').textContent = progressCount;
     document.getElementById('doneCount').textContent = doneCount;
 
-    // Лічильник виконаних робіт на титульній сторінці підприємства
-    const homeDoneEl = document.getElementById('homeDoneCount');
-    if (homeDoneEl) {
-        homeDoneEl.textContent = doneCount;
-    }
+    const navBadge = document.getElementById('navTotalBadge');
+    if (navBadge) navBadge.textContent = total;
 
-    // Візуальний графік
     const chartData = [
         { label: 'Виконано', count: doneCount, color: '#10b981' },
         { label: 'В роботі', count: progressCount, color: '#f59e0b' },
@@ -114,7 +152,7 @@ function updateStatsAndChart() {
     }).join('');
 }
 
-// Форма подачі нової заявки
+// Обробка форми подачі заявки
 const publicRequestForm = document.getElementById('publicRequestForm');
 publicRequestForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -132,8 +170,8 @@ publicRequestForm.addEventListener('submit', (e) => {
     requests.unshift({
         id: newId,
         equipment: equipment,
-        description: `${description} [${department}, заявник: ${applicant}]`,
-        assignee: assigneeRaw || 'Не призначено',
+        description: `${description} [${department}, замовник: ${applicant}]`,
+        assignee: assigneeRaw || 'Призначається диспетчером',
         priority: priority,
         status: 'Нова',
         date: today
@@ -254,4 +292,5 @@ function renderAll() {
     renderTable();
 }
 
+startCountdown();
 renderAll();
